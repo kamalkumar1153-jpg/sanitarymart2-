@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanitarymart — Privacy Policy & Pricing Rules</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(20, 28, 51, 0.88);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22d3ee;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554, var(--bg) 60%);
+      color: var(--text);
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+    h1, h2 { margin: 0 0 10px; color: #fff; }
+    p, li { color: var(--muted); line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+    }
+    .price-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .final { font-size: 22px; font-weight: 700; color: var(--accent); }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h1>Sanitarymart — Official App Policy &amp; Pricing Check</h1>
+      <p>Operated by <strong>Shubham Ceramic</strong>, Jhunjhunu, Rajasthan, India. Effective Date: December 19, 2026.</p>
+
+      <div class="grid">
+        <div>
+          <label>Category Rule</label>
+          <select id="cat">
+            <option value="0.30">Sanitaryware (30% OFF)</option>
+            <option value="0.18">Taps &amp; Faucets (18% OFF)</option>
+          </select>
+        </div>
+        <div>
+          <label>Product MRP (₹)</label>
+          <input id="mrp" type="number" value="12990" min="1" />
+        </div>
+      </div>
+
+      <div class="price-box">
+        <div>
+          <div>Discount Applied: <strong id="discLabel">30% OFF</strong></div>
+          <div>Database: <code>sanitarymart-65014-default-rtdb</code></div>
+        </div>
+        <div class="final" id="finalPrice">₹9,093</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Privacy Policy</h2>
+      <ul>
+        <li><strong>Collected Data:</strong> Customer name, phone number, delivery address, and selected SKUs for order processing.</li>
+        <li><strong>WhatsApp Coordination:</strong> Order summaries are shared with Sanitarymart / Shubham Ceramic support for fulfillment.</li>
+        <li><strong>Payments:</strong> Supports UPI and COD checkout; UPI PINs and banking passwords are never stored.</li>
+        <li><strong>Data Deletion:</strong> Users can request order/contact record removal via store support.</li>
+        <li><strong>Brand Notice:</strong> Independent reseller storefront; not an official manufacturer corporate portal.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const catEl = document.getElementById('cat');
+    const mrpEl = document.getElementById('mrp');
+    const discLabel = document.getElementById('discLabel');
+    const finalPrice = document.getElementById('finalPrice');
+
+    function calc() {
+      const rate = parseFloat(catEl.value);
+      const mrp = Math.max(0, parseFloat(mrpEl.value) || 0);
+      const net = Math.round(mrp * (1 - rate));
+      discLabel.textContent = Math.round(rate * 100) + '% OFF';
+      finalPrice.textContent = '₹' + net.toLocaleString('en-IN');
+    }
+    catEl.addEventListener('change', calc);
+    mrpEl.addEventListener('input', calc);
+    calc();
+  </script>
+</body>
+</html>
